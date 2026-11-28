@@ -99,7 +99,7 @@ destinée au développement : une application déployée à partir de ce gabarit
 ## Pile technologique 🔗
 
 * [PHP 8.5](https://www.php.net/releases/8.5/en.php)
-* [Symfony 8.2](https://symfony.com/8), dès sa version candidate
+* [Symfony 8.2](https://symfony.com/8)
 * [Twig 3](https://twig.symfony.com), avec les pages en anglais et en français
 * [Sentry](https://docs.sentry.io/platforms/php/guides/symfony/) pour les erreurs de l'environnement de production
 * [AssetMapper](https://symfony.com/doc/current/frontend/asset_mapper.html), [Stimulus 3.2](https://stimulus.hotwired.dev/) et [Turbo 8](https://turbo.hotwired.dev/), sans Node.js
@@ -191,7 +191,7 @@ où les principes de PHIL l'exigent :
 
 | strangebuzz/MicroSymfony | Ce gabarit | Pourquoi |
 |---|---|---|
-| La dernière version stable de Symfony (8.1) | Symfony 8.2 dès sa première version candidate, `minimum-stability` à `beta` | PHIL teste la prochaine version de Symfony dès que sa version candidate est publiée. Symfony n'étiquette que les composants qui ont changé depuis la dernière bêta : `beta` est donc la plus basse stabilité qui installe 8.2.0-RC1 ; `prefer-stable` prend d'abord les versions stables. |
+| La dernière version stable de Symfony | Symfony 8.2, et la prochaine version mineure dès sa première version candidate, `minimum-stability` à `beta` | PHIL teste la prochaine version de Symfony dès que sa version candidate est publiée. Symfony n'étiquette que les composants qui ont changé depuis la dernière bêta : `beta` est donc la plus basse stabilité qui installe une version candidate ; `prefer-stable` prend d'abord les versions stables. |
 | PHP 8.4 ou plus récent | PHP 8.5 ou plus récent | Le plancher de tous les paquets et gabarits PHIL ; l'intégration continue exécute aussi la prochaine version de PHP. |
 | La configuration en PHP, avec les formes de tableaux de `App::config()` | La configuration en YAML : `config/packages`, routes et services | Le format de la documentation de Symfony et des recettes Flex, avec des blocs `when@env` ; `config/bundles.php` et `config/preload.php` restent en PHP. |
 | Make et Castor | Castor seulement, aucun script de tâche dans `composer.json` | Un seul exécuteur de tâches, écrit en PHP ; Composer reste un gestionnaire de dépendances. |

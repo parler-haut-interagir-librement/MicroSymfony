@@ -97,7 +97,7 @@ for development: an application deployed from this template brings its own deplo
 ## Stack 🔗
 
 * [PHP 8.5](https://www.php.net/releases/8.5/en.php)
-* [Symfony 8.2](https://symfony.com/8), from its release candidate
+* [Symfony 8.2](https://symfony.com/8)
 * [Twig 3](https://twig.symfony.com), with the pages in English and in French
 * [Sentry](https://docs.sentry.io/platforms/php/guides/symfony/) for the errors of the production environment
 * [AssetMapper](https://symfony.com/doc/current/frontend/asset_mapper.html), [Stimulus 3.2](https://stimulus.hotwired.dev/) and [Turbo 8](https://turbo.hotwired.dev/), without Node.js
@@ -189,7 +189,7 @@ differs where the principles of PHIL ask for it:
 
 | strangebuzz/MicroSymfony | This template | Why |
 |---|---|---|
-| The latest stable Symfony (8.1) | Symfony 8.2 from its first release candidate, `minimum-stability` at `beta` | PHIL tests on the next Symfony as soon as its release candidate is out. Symfony tags only the components that changed since the last beta, so `beta` is the lowest stability that installs 8.2.0-RC1; `prefer-stable` takes the stable releases first. |
+| The latest stable Symfony | Symfony 8.2, and the next minor version from its first release candidate, `minimum-stability` at `beta` | PHIL tests on the next Symfony as soon as its release candidate is out. Symfony tags only the components that changed since the last beta, so `beta` is the lowest stability that installs a release candidate; `prefer-stable` takes the stable releases first. |
 | PHP 8.4 or later | PHP 8.5 or later | The floor of every PHIL package and template; the continuous integration also runs the next PHP. |
 | Configuration in PHP, with the array shapes of `App::config()` | Configuration in YAML: `config/packages`, routes and services | The format of the Symfony documentation and of the Flex recipes, with `when@env` blocks; `config/bundles.php` and `config/preload.php` stay PHP. |
 | Make and Castor | Castor only, no task script in `composer.json` | One task runner, written in PHP; Composer stays a dependency manager. |
