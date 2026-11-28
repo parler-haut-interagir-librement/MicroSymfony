@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+The next version is 8.2.0.
+
 ### Added
 
 - `symfony/panther` 2.4 as a development requirement, its `ServerExtension` in `phpunit.dist.xml` and its variables in
@@ -16,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Symfony 8.2.0, its stable release, instead of its release candidate: the Symfony components required at `^8.2`, kept
+  on 8.2 by `extra.symfony.require`.
 - The E2E suite is left out of the `suites` of `PHIL_CASTOR`, so `castor test`, `castor coverage`, `castor ci` and the
   continuous integration need no browser.
 
