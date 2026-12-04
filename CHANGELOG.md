@@ -18,6 +18,11 @@ The next release, 8.2.1.
 
 - `twig/markdown-extra` is required at `^3.31.1`, the release that fixes GHSA-cxp7-29fv-2j25.
 
+### Fixed
+
+- Rector: PHPStan is held at 2.3.x in `vendor-bin/rector`, because PHPStan 2.4.0 crashes Rector 2.9.2
+  (`array_values(null)` in `PhpDocNodeResolver`, on type aliases).
+
 ## [8.2.0] - 2026-11-29
 
 ### Added
