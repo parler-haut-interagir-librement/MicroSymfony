@@ -5,6 +5,19 @@ All notable changes to this template are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The template follows the releases of
 [strangebuzz/MicroSymfony](https://github.com/strangebuzz/MicroSymfony); its own changes are listed here.
 
+## [Unreleased]
+
+The next release, 8.2.1.
+
+### Changed
+
+- The `/stimulus` page is declared with the `template:` key of Symfony 8.2 in `config/routes.yaml`, instead of
+  `TemplateController` and its `template` default.
+
+### Security
+
+- `twig/markdown-extra` is required at `^3.31.1`, the release that fixes GHSA-cxp7-29fv-2j25.
+
 ## [8.2.0] - 2026-11-29
 
 ### Added
