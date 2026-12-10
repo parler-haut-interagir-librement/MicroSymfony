@@ -27,11 +27,12 @@ template is explained by its author:
 
 ## Table of Contents 📖
 
+* [Documentation](#documentation)
 * [Demo](#demo-)
 * [Quick-start](#quick-start-)
   * [With the Symfony binary](#with-the-symfony-binary-)
   * [With FrankenPHP](#with-frankenphp-)
-* [Requirements](#requirements-)
+* [Requirements](#requirements)
 * [Stack](#stack-)
 * [Features](#features-)
 * [Tasks](#tasks-)
@@ -44,11 +45,19 @@ template is explained by its author:
 * [PHIL bundles](#phil-bundles-)
 * [References](#references-)
 * [Others “Proclaim Honestly, Interact Liberally” Skeletons](#others-proclaim-honestly-interact-liberally-skeletons-)
-* [Contributing](#contributing-)
+* [Contributing](#contributing)
 * [Security](#security-)
 * [Credits](#credits-)
-* [License](#license-)
+* [License](#license)
 * [Built with MicroSymfony](#built-with-microsymfony-)
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [Extension points](doc/extension-points.md) | What an application built from the template changes first: the pages, the forms, the languages, the services and Twig functions, the error reports, the tasks and the exceptions to the gates. |
+
+The tasks and the quality gates are described in `vendor/phil/dev-tools/doc/`, once the dependencies are installed.
 
 ## Demo 🌈
 
@@ -87,7 +96,7 @@ and restarts its workers when a file changes:
 Open [https://localhost](https://localhost). `castor down` stops the service. The image of `docker/Dockerfile` is
 for development: an application deployed from this template brings its own deployment.
 
-## Requirements ⚙
+## Requirements
 
 * [PHP 8.5](https://www.php.net/releases/8.5/en.php) or later, with the extensions of `composer.json`, and
   [Castor](https://castor.jolicode.com)
@@ -359,7 +368,7 @@ The [PHIL organization on GitHub](https://github.com/parler-haut-interagir-libre
   * GitHub CI
   * Symfony Maker
 
-## Contributing 🤝
+## Contributing
 
 See [CONTRIBUTING](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -374,9 +383,11 @@ See [SECURITY](SECURITY.md).
 * [Philippe Gamache](https://ph-il.ca), maintainer of this template, for
   [Parler Haut, Interagir Librement](https://ph-il.ca)
 
-## License ⚖️
+## License
 
-The MIT License, with the attribution to the original repository it asks for. See the [license file](LICENSE).
+The MIT License, with the attribution to the original repository it asks for: © Strangebuzz.com, and © Philippe
+Gamache, doing business as Le Gnome Archiviste; a Parler Haut Interagir Librement project. See the
+[license file](LICENSE).
 
 ## Built with MicroSymfony 🛠️
 

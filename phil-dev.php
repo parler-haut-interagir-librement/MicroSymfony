@@ -7,6 +7,8 @@ declare(strict_types=1);
  * See vendor/phil/dev-tools/doc/configuration.md for every section.
  */
 return [
+    // Released on Packagist: its CHANGELOG has the usual sections.
+    'docs' => ['public' => true],
     'paths' => ['src', 'tests', 'bin', 'public', 'importmap.php'],
     // Besides the Symfony components, the classes of src/ may use these libraries and bundles, and no other: a new one
     // is added here on purpose, after it is required by composer.json.

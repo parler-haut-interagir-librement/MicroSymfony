@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b53141fee1e63b502893990278b3528dec90e63afc746e0f83ddc8fd21d466fa -->
+<!-- phil-dev source-sha256=702b57c0ba94f2281089ba74ee8e6f733ba082519ad366d010252f1c9fefd55e -->
 # MicroSymfony 🎶
 
 [![Latest Version](https://img.shields.io/packagist/v/phil/microsymfony.svg?style=flat-square)](https://packagist.org/packages/phil/microsymfony)
@@ -28,11 +28,12 @@ philosophie du gabarit :
 
 ## Table des matières 📖
 
+* [Documentation](#documentation)
 * [Démo](#démo-)
 * [Démarrage rapide](#démarrage-rapide-)
   * [Avec le binaire Symfony](#avec-le-binaire-symfony-)
   * [Avec FrankenPHP](#avec-frankenphp-)
-* [Prérequis](#prérequis-)
+* [Prérequis](#prérequis)
 * [Pile technologique](#pile-technologique-)
 * [Fonctionnalités](#fonctionnalités-)
 * [Tâches](#tâches-)
@@ -45,11 +46,19 @@ philosophie du gabarit :
 * [Bundles PHIL](#bundles-phil-)
 * [Références](#références-)
 * [Autres gabarits « Parler Haut, Interagir Librement »](#autres-gabarits--parler-haut-interagir-librement--)
-* [Contribuer](#contribuer-)
+* [Contribuer](#contribuer)
 * [Sécurité](#sécurité-)
 * [Crédits](#crédits-)
-* [Licence](#licence-)
+* [Licence](#licence)
 * [Construit avec MicroSymfony](#construit-avec-microsymfony-)
+
+## Documentation
+
+| Document | Ce qu'il couvre |
+|---|---|
+| [Points d'extension](doc/fr/extension-points.md) | Ce qu'une application bâtie sur le gabarit change d'abord : les pages, les formulaires, les langues, les services et les fonctions Twig, les rapports d'erreurs, les tâches et les exceptions aux portes. |
+
+Les tâches et les portes de qualité sont décrites dans `vendor/phil/dev-tools/doc/`, une fois les dépendances installées.
 
 ## Démo 🌈
 
@@ -88,7 +97,7 @@ requête et redémarre ses *workers* quand un fichier change :
 Ouvrez [https://localhost](https://localhost). `castor down` arrête le service. L'image de `docker/Dockerfile` est
 destinée au développement : une application déployée à partir de ce gabarit apporte son propre déploiement.
 
-## Prérequis ⚙
+## Prérequis
 
 * [PHP 8.5](https://www.php.net/releases/8.5/en.php) ou plus récent, avec les extensions de `composer.json`, et
   [Castor](https://castor.jolicode.com)
@@ -365,7 +374,7 @@ L'[organisation PHIL sur GitHub](https://github.com/parler-haut-interagir-librem
   * L'intégration continue de GitHub
   * Symfony Maker
 
-## Contribuer 🤝
+## Contribuer
 
 Voir [CONTRIBUTING](CONTRIBUTING.md) et le [Code de conduite](CODE_OF_CONDUCT.md).
 
@@ -380,9 +389,11 @@ Voir [SECURITY](SECURITY.md).
 * [Philippe Gamache](https://ph-il.ca), mainteneur de ce gabarit, pour
   [Parler Haut, Interagir Librement](https://ph-il.ca)
 
-## Licence ⚖️
+## Licence
 
-The MIT License, avec l'attribution au dépôt d'origine qu'elle demande. Voir le [fichier de licence](LICENSE).
+La licence MIT, avec l'attribution au dépôt d'origine qu'elle demande : © Strangebuzz.com, et © Philippe Gamache,
+faisant affaire sous le nom Le Gnome Archiviste ; a Parler Haut Interagir Librement project. Voyez le
+[fichier de licence](LICENSE).
 
 ## Construit avec MicroSymfony 🛠️
 
