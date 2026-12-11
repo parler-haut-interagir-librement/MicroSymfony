@@ -56,6 +56,7 @@ template is explained by its author:
 | Document | What it covers |
 |---|---|
 | [Extension points](doc/extension-points.md) | What an application built from the template changes first: the pages, the forms, the languages, the services and Twig functions, the error reports, the tasks and the exceptions to the gates. |
+| [Precompressed assets](doc/precompressed-assets.md) | The Brotli, Zstandard and gzip copies of the compiled assets: the build, the Caddyfile, `castor assets:precompressed`, a check with `curl`, and the proxies to trust. |
 
 The tasks and the quality gates are described in `vendor/phil/dev-tools/doc/`, once the dependencies are installed.
 
@@ -159,12 +160,13 @@ for development: an application deployed from this template brings its own deplo
 | `castor fix` | Rector, PHP-CS-Fixer, Twig-CS-Fixer, Biome and composer-normalize. |
 | `castor ci` | The continuous integration, locally: coverage, then every lint. |
 | `castor hooks` | The git hooks: the fast checks on the staged files before each commit. |
+| `castor assets:precompressed` | The assets compiled for prod, each `.js` and `.css` file checked for its `.br`, `.zst` and `.gz` copies. |
 
-Every task but the servers, `go-prod`, `go-dev`, `purge` and `check-requirements` comes from `phil/dev-tools`:
-`castor.php` imports `vendor/phil/dev-tools/resources/castor/tasks.php` and sets the suites and the coverage threshold
-in its `PHIL_CASTOR` constant; E2E is left out of its suites. A task of the application's own is added to `castor.php`
-under a name of its own, and named in the `test_also`, `lint_also`, `fix_also` or `ci_also` setting to run with the
-aggregate tasks; the tasks and settings are described in `vendor/phil/dev-tools/doc/castor.md`.
+Every task but the servers, `go-prod`, `go-dev`, `purge`, `assets:precompressed` and `check-requirements` comes from
+`phil/dev-tools`: `castor.php` imports `vendor/phil/dev-tools/resources/castor/tasks.php` and sets the suites and the
+coverage threshold in its `PHIL_CASTOR` constant; E2E is left out of its suites. A task of the application's own is
+added to `castor.php` under a name of its own, and named in the `test_also`, `lint_also`, `fix_also` or `ci_also`
+setting to run with the aggregate tasks; the tasks and settings are described in `vendor/phil/dev-tools/doc/castor.md`.
 
 ## Quality gates 🚦
 

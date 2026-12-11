@@ -11,6 +11,16 @@ The next version is 8.2.1.
 
 ### Added
 
+- Precompressed assets: in prod, `asset-map:compile` writes the Brotli, Zstandard and gzip copies of each compiled
+  file at the strongest level, `config/packages/asset_mapper.yaml` listing the three formats so that a missing
+  `brotli` or `zstd` command stops the build instead of leaving a warning. `symfony/process`, which runs the two
+  commands, moves from `require-dev` to `require`. `docker/Dockerfile` installs both commands, and `docker/Caddyfile`,
+  copied over the Caddyfile of the FrankenPHP image, serves the copies of a compiled file with
+  `file_server { precompressed br zstd gzip }`, the rest going to `php_server` as before. `castor assets:precompressed`
+  compiles the assets for prod and fails when a `.js` or `.css` file lacks one of its three copies; the new `assets`
+  job of the continuous integration runs it. `doc/precompressed-assets.md` and its French mirror, listed in the README,
+  describe the build, the web server, a check with `curl` by `Accept-Encoding`, and the proxies to trust
+  (`SYMFONY_TRUSTED_PROXIES`, unset: none).
 - `doc/extension-points.md` and its French mirror: what an application built from the template changes first, where
   it lives, and what the rest of the template expects of it. The README gains a "Documentation" section that lists it,
   its "Requirements", "Contributing" and "License" headings lose their emoji so that `phil-dev check-docs` finds them,
