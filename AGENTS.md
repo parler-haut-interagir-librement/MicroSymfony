@@ -12,7 +12,8 @@ AssetMapper, Stimulus, Turbo and Pico CSS. It keeps the usual layout of a Symfon
 
 Every task runs through [Castor](https://castor.jolicode.com) (`castor.php`); `composer.json` holds no task script.
 `castor.php` imports the common tasks of `phil/dev-tools` (`vendor/phil/dev-tools/resources/castor/tasks.php`) and
-keeps only the template's own: the servers, `go-prod`, `go-dev`, `purge` and `check-requirements`.
+keeps only the template's own: the servers, `go-prod`, `go-dev`, `purge`, `assets:precompressed` and
+`check-requirements`.
 
 ```bash
 castor start                     # the Symfony binary's web server
@@ -26,6 +27,7 @@ castor lint                      # every lint and the static analysis
 castor stan                      # PHPStan only
 castor fix                       # every fixer
 castor ci                        # coverage, then every lint
+castor assets:precompressed      # the prod assets and their .br, .zst and .gz copies
 ```
 
 ## Code style

@@ -5,7 +5,8 @@
 //
 // The tests, the coverage, the lints, the static analysis, the fixers, the local continuous integration and the git
 // hooks are the common tasks of phil/dev-tools, imported below (see vendor/phil/dev-tools/doc/castor.md). This file
-// keeps the tasks of this application only: its servers, its environments and the Symfony requirements.
+// keeps the tasks of this application only: its servers, its environments, the check of its compressed assets and the
+// Symfony requirements.
 
 declare(strict_types=1);
 
@@ -100,6 +101,71 @@ function purge(): int
     title('symfony:purge');
 
     return success(exit_code('rm -rf ./var/cache/* ./var/log/* ./var/coverage/*'));
+}
+
+// Assets —————————————————————————————————————————————————————————————————————
+
+/** The copies each compiled .js and .css file needs, one per format of the precompress option in prod. */
+const PRECOMPRESSED_COPIES = ['br', 'zst', 'gz'];
+
+#[AsTask(name: 'precompressed', namespace: 'assets', description: 'Compile the assets for prod, then check that each .js and .css file has its .br, .zst and .gz copies', aliases: ['check-precompressed'])]
+function check_precompressed(): int
+{
+    title('assets:precompressed');
+    $alreadyCompiled = is_dir('public/assets');
+    $exitCode = exit_code('bin/console asset-map:compile --env=prod --no-debug');
+
+    if ($exitCode === 0) {
+        $exitCode = report_missing_copies('public/assets');
+    }
+
+    // A workstation in dev serves its assets through AssetMapper, which a compiled directory would shadow.
+    if (!$alreadyCompiled) {
+        exit_code('rm -rf ./public/assets');
+    }
+
+    return success($exitCode);
+}
+
+function report_missing_copies(string $directory): int
+{
+    $checked = 0;
+    $missing = [];
+    $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS));
+
+    foreach ($files as $file) {
+        $path = (string) $file;
+
+        if (!in_array(pathinfo($path, \PATHINFO_EXTENSION), ['js', 'css'], true)) {
+            continue;
+        }
+
+        ++$checked;
+
+        foreach (PRECOMPRESSED_COPIES as $extension) {
+            if (!is_file($path.'.'.$extension)) {
+                $missing[] = $path.'.'.$extension;
+            }
+        }
+    }
+
+    if ($checked === 0) {
+        io()->error('No .js or .css file was compiled in '.$directory.'.');
+
+        return 1;
+    }
+
+    if ($missing !== []) {
+        sort($missing);
+        io()->error('Compressed copies are missing:');
+        io()->listing($missing);
+
+        return 1;
+    }
+
+    io()->note(sprintf('The %d .js and .css files each have their .br, .zst and .gz copies.', $checked));
+
+    return 0;
 }
 
 // Helpers ————————————————————————————————————————————————————————————————————

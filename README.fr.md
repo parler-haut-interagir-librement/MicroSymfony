@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=702b57c0ba94f2281089ba74ee8e6f733ba082519ad366d010252f1c9fefd55e -->
+<!-- phil-dev source-sha256=0532fac00fff56507d883aa15ee859ba194544e6da02db166f0a19bf0cf8c94d -->
 # MicroSymfony 🎶
 
 [![Latest Version](https://img.shields.io/packagist/v/phil/microsymfony.svg?style=flat-square)](https://packagist.org/packages/phil/microsymfony)
@@ -57,6 +57,7 @@ philosophie du gabarit :
 | Document | Ce qu'il couvre |
 |---|---|
 | [Points d'extension](doc/fr/extension-points.md) | Ce qu'une application bâtie sur le gabarit change d'abord : les pages, les formulaires, les langues, les services et les fonctions Twig, les rapports d'erreurs, les tâches et les exceptions aux portes. |
+| [Assets précompressés](doc/fr/precompressed-assets.md) | Les copies Brotli, Zstandard et gzip des assets compilés : le build, le Caddyfile, `castor assets:precompressed`, une vérification par `curl`, et les mandataires de confiance. |
 
 Les tâches et les portes de qualité sont décrites dans `vendor/phil/dev-tools/doc/`, une fois les dépendances installées.
 
@@ -161,12 +162,14 @@ destinée au développement : une application déployée à partir de ce gabarit
 | `castor fix` | Rector, PHP-CS-Fixer, Twig-CS-Fixer, Biome et composer-normalize. |
 | `castor ci` | L'intégration continue, en local : la couverture, puis tous les *linters*. |
 | `castor hooks` | Les crochets git : les vérifications rapides sur les fichiers indexés avant chaque commit. |
+| `castor assets:precompressed` | Les assets compilés pour la prod, chaque fichier `.js` et `.css` vérifié pour ses copies `.br`, `.zst` et `.gz`. |
 
-Toutes les tâches, sauf les serveurs, `go-prod`, `go-dev`, `purge` et `check-requirements`, viennent de `phil/dev-tools` :
-`castor.php` importe `vendor/phil/dev-tools/resources/castor/tasks.php` et règle les suites et le seuil de couverture
-dans sa constante `PHIL_CASTOR` ; E2E n'en fait pas partie. Une tâche propre à l'application s'ajoute à `castor.php` sous un nom à elle, et se nomme
-dans le réglage `test_also`, `lint_also`, `fix_also` ou `ci_also` pour s'exécuter avec les tâches d'ensemble ; les
-tâches et les réglages sont décrits dans `vendor/phil/dev-tools/doc/castor.md`.
+Toutes les tâches, sauf les serveurs, `go-prod`, `go-dev`, `purge`, `assets:precompressed` et `check-requirements`,
+viennent de `phil/dev-tools` : `castor.php` importe `vendor/phil/dev-tools/resources/castor/tasks.php` et règle les
+suites et le seuil de couverture dans sa constante `PHIL_CASTOR` ; E2E n'en fait pas partie. Une tâche propre à
+l'application s'ajoute à `castor.php` sous un nom à elle, et se nomme dans le réglage `test_also`, `lint_also`,
+`fix_also` ou `ci_also` pour s'exécuter avec les tâches d'ensemble ; les tâches et les réglages sont décrits dans
+`vendor/phil/dev-tools/doc/castor.md`.
 
 ## Portes de qualité 🚦
 
