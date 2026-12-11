@@ -48,7 +48,10 @@ final class ContainerTest extends KernelTestCase
         foreach (false === $services || null === $services ? [] : $services as $service) {
             $id = (string) $service['id'];
             $class = (string) $service['class'];
-            if (str_starts_with($id, '.') || !class_exists($class)) {
+            // Only the classes of src/ are loaded: a framework service may name a class whose interface belongs to
+            // a component the template leaves out, as UploadedFileDenormalizer of Symfony 8.2.1 does without the
+            // Serializer.
+            if (str_starts_with($id, '.') || !str_starts_with($class, 'App\\') || !class_exists($class)) {
                 continue; // Symfony internal stuff, or a class built at run time
             }
 

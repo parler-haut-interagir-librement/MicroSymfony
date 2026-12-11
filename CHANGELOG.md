@@ -18,6 +18,12 @@ The next version is 8.2.1.
 
 ### Changed
 
+- Symfony 8.2.1 in the lock, its first maintenance release, the requirements kept at `^8.2`: among its fixes, a `$`
+  in the path of an `access_control` entry or a firewall no longer matches before a trailing newline, and the
+  comparison constraints of the Validator refuse a value they cannot compare instead of letting it pass.
+- `ContainerTest` loads only the classes of the `App\` namespace before it looks for the services of `src/`: Symfony
+  8.2.1 registers `UploadedFileDenormalizer`, whose interface comes from the Serializer, which the template leaves
+  out, and loading it failed the test.
 - The `/stimulus` page is declared with the `template:` key of Symfony 8.2 in `config/routes.yaml`, instead of
   `TemplateController` and its `template` default.
 
