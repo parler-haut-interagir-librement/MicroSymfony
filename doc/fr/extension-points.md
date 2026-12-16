@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c6a4c770ed4ba2852a41818b7eb1feddba877c8f32292b5044c07048ff0e94f5 -->
+<!-- phil-dev source-sha256=eddf7e7d62aeb9f4a603c268268df50ebe45bc7fe62c1708cdfb753f3bc6c735 -->
 # Points d'extension
 
 MicroSymfony est un gabarit : une application part d'une copie et en possède chaque fichier. Cette page dit ce qu'une
@@ -35,3 +35,4 @@ application change d'abord, où cela se trouve, et ce que le reste du gabarit en
 |---|---|---|
 | Une tâche | [`castor.php`](../../castor.php) | Chaque tâche passe par Castor ; `composer.json` ne contient aucun script de tâche |
 | Une exception à une porte commune | [`phil-dev.php`](../../phil-dev.php) | Une bibliothèque utilisée par `src/` s'ajoute à `deptrac.allow` après que `composer.json` l'exige ; un paquet utilisé seulement par la configuration va dans `unused.ignore` |
+| Un fichier d'outillage du gabarit | `.github/workflows`, `docker`, `vendor-bin`, les configurations des portes | Gardé tel que le gabarit le livre ; `castor template:drift` signale chaque changement comme un écart, donc un changement voulu est noté (README, « Mise à niveau depuis le gabarit ») |

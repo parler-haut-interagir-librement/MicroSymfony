@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=0532fac00fff56507d883aa15ee859ba194544e6da02db166f0a19bf0cf8c94d -->
+<!-- phil-dev source-sha256=f0d2018414406a044bde0fbeac135fa4fea3720faf7f489909638da2bb9a9f22 -->
 # MicroSymfony 🎶
 
 [![Latest Version](https://img.shields.io/packagist/v/phil/microsymfony.svg?style=flat-square)](https://packagist.org/packages/phil/microsymfony)
@@ -45,6 +45,7 @@ philosophie du gabarit :
 * [Ce qu'il ne contient pas](#ce-quil-ne-contient-pas-)
 * [Bundles PHIL](#bundles-phil-)
 * [Références](#références-)
+* [Mise à niveau depuis le gabarit](#mise-à-niveau-depuis-le-gabarit-)
 * [Autres gabarits « Parler Haut, Interagir Librement »](#autres-gabarits--parler-haut-interagir-librement--)
 * [Contribuer](#contribuer)
 * [Sécurité](#sécurité-)
@@ -102,6 +103,8 @@ destinée au développement : une application déployée à partir de ce gabarit
 
 * [PHP 8.5](https://www.php.net/releases/8.5/en.php) ou plus récent, avec les extensions de `composer.json`, et
   [Castor](https://castor.jolicode.com)
+* [Composer 2.11](https://getcomposer.org/download/) ou plus récent : la branche LTS 2.2 ne reçoit plus de correctif
+  après le 2026-12-31
 * Le [binaire Symfony](https://symfony.com/download), ou [Docker](https://www.docker.com)
 * L'extension [Xdebug](https://xdebug.org/) ou [PCOV](https://github.com/krakjoe/pcov) pour le rapport de couverture
   de code
@@ -337,6 +340,25 @@ L'[organisation PHIL sur GitHub](https://github.com/parler-haut-interagir-librem
 * [A Good Naming Convention for Routes, Controllers and Templates?](https://jolicode.com/blog/a-good-naming-convention-for-routes-controllers-and-templates) (jolicode.com)
 * [Front-end application development, Symfony-style(s)](https://dunglas.dev/2024/04/front-end-application-development-symfony-styles/) (dunglas.dev)
 * [The Symfony Framework Best Practices](https://symfony.com/doc/current/best_practices.html) (symfony.com)
+
+## Mise à niveau depuis le gabarit 🔄
+
+Un projet construit sur MicroSymfony garde son propre code et reprend l'outillage de chaque nouvelle version du
+gabarit :
+
+1. Mettre Composer à jour avec `composer self-update` : le gabarit demande Composer 2.11 ou plus récent.
+2. Lire le [CHANGELOG](CHANGELOG.md) de MicroSymfony depuis la version du projet, ses sections « Changed » et
+   « Removed » d'abord.
+3. Lancer `castor template:drift`. La tâche clone le gabarit et liste les fichiers d'outillage que le projet a changés
+   ou n'a pas (`.github/workflows`, `docker`, `vendor-bin` et les configurations des portes), puis les contraintes
+   Composer qui diffèrent de celles du gabarit. Lui donner une copie locale ou une autre URL Git, et une étiquette avec
+   `--ref`, pour comparer avec une version donnée plutôt que `main`. Un projet plus ancien que la tâche copie d'abord le
+   bloc « Drift from the template » à la fin de `castor.php`.
+4. Reprendre ce que le projet ne voulait pas changer, et noter ce qu'il change exprès.
+5. Lancer `composer update`, puis `castor ci`.
+
+`castor template:drift` échoue dès qu'elle trouve un écart : une tâche planifiée de l'intégration continue du projet qui
+la lance signale que le gabarit a avancé.
 
 ## Autres gabarits « Parler Haut, Interagir Librement » 🩻
 
