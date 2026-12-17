@@ -44,23 +44,23 @@
         "symfony/dotenv": "^8.2",
         "symfony/filesystem": "^8.2",
         "symfony/flex": "^2.12",
-        "symfony/form": "^8.2",
+        "symfony/form": "^8.2.2",
         "symfony/framework-bundle": "^8.2",
-        "symfony/http-foundation": "^8.2",
-        "symfony/http-kernel": "^8.2",
+        "symfony/http-foundation": "^8.2.2",
+        "symfony/http-kernel": "^8.2.2",
         "symfony/intl": "^8.2",
         "symfony/monolog-bundle": "^4.1",
         "symfony/options-resolver": "^8.2",
         "symfony/process": "^8.2",
-        "symfony/routing": "^8.2",
+        "symfony/routing": "^8.2.2",
         "symfony/runtime": "^8.2",
         "symfony/security-csrf": "^8.2",
         "symfony/stimulus-bundle": "^3.8",
         "symfony/string": "^8.2",
         "symfony/translation": "^8.2",
         "symfony/twig-bundle": "^8.2",
-        "symfony/ux-turbo": "^3.8",
-        "symfony/validator": "^8.2",
+        "symfony/ux-turbo": "^3.9.1",
+        "symfony/validator": "^8.2.2",
         "symfony/web-link": "^8.2",
         "symfony/yaml": "^8.2",
         "twig/extra-bundle": "^3.31",
@@ -74,7 +74,10 @@
         "phil/dev-tools": "^0.2.1@alpha",
         "phpunit/phpunit": "^13.4",
         "shipmonk/composer-dependency-analyser": "^1.8",
-        "symfony/browser-kit": "^8.2",
+        "symfony/ai-mate": "^1.0@beta",
+        "symfony/ai-monolog-mate-extension": "^1.0@beta",
+        "symfony/ai-symfony-mate-extension": "^1.0@beta",
+        "symfony/browser-kit": "^8.2.2",
         "symfony/css-selector": "^8.2",
         "symfony/debug-bundle": "^8.2",
         "symfony/maker-bundle": "^1.68",
@@ -108,13 +111,15 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "App\\Tests\\": "tests/"
+            "App\\Tests\\": "tests/",
+            "Mate\\": "mate/src/"
         }
     },
     "config": {
         "allow-plugins": {
             "bamarni/composer-bin-plugin": true,
             "php-http/discovery": true,
+            "symfony/ai-mate-composer-plugin": true,
             "symfony/flex": true,
             "symfony/runtime": true
         },
@@ -134,6 +139,15 @@
         "sort-packages": true
     },
     "extra": {
+        "ai-mate": {
+            "extension": false,
+            "includes": [
+                "mate/config.php"
+            ],
+            "scan-dirs": [
+                "mate/src"
+            ]
+        },
         "bamarni-bin": {
             "bin-links": false,
             "forward-command": true,
