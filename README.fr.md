@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=f0d2018414406a044bde0fbeac135fa4fea3720faf7f489909638da2bb9a9f22 -->
+<!-- phil-dev source-sha256=2c2e64b8ecbfde26dec618fc4792ed37867de060e003a81b24c6ca98efef4bc0 -->
 # MicroSymfony 🎶
 
 [![Latest Version](https://img.shields.io/packagist/v/phil/microsymfony.svg?style=flat-square)](https://packagist.org/packages/phil/microsymfony)
@@ -173,6 +173,24 @@ suites et le seuil de couverture dans sa constante `PHIL_CASTOR` ; E2E n'en fait
 l'application s'ajoute à `castor.php` sous un nom à elle, et se nomme dans le réglage `test_also`, `lint_also`,
 `fix_also` ou `ci_also` pour s'exécuter avec les tâches d'ensemble ; les tâches et les réglages sont décrits dans
 `vendor/phil/dev-tools/doc/castor.md`.
+
+### Symfony AI Mate
+
+[Symfony AI Mate](https://symfony.com/doc/current/ai/components/mate.html) donne aux agents de code (Claude Code,
+Codex, Cursor…) ce que l'application mesure, sans la démarrer : les services du conteneur compilé, les profils du
+profiler et les journaux Monolog. `symfony/ai-mate` et ses extensions Symfony et Monolog sont des dépendances de
+développement, en bêta, jamais installées en production.
+
+`vendor/bin/mate tools:list` liste les outils des extensions activées, `tools:inspect <outil>` donne les paramètres
+de l'un d'eux et `tools:call <outil> --<paramètre>=<valeur>` le lance, comme `vendor/bin/mate tools:call
+symfony-profiler-list --limit=1` ; `vendor/bin/mate discover` prend en compte une extension ajoutée ou retirée depuis.
+
+`mate/extensions.php` liste les extensions et leurs skills, copiés dans `.agents/skills/` et liés depuis
+`.claude/skills/` ; `mate discover` le réécrit en ne gardant que ses clés `enabled` et `mode`, de même que le bloc géré
+d'`AGENTS.md`. Le plugin Composer `symfony/ai-mate-composer-plugin` refait cette découverte après chaque
+`composer install` ou `composer update`. Un outil propre au projet est une méthode publique marquée `#[MateTool]` dans
+`mate/src/` (espace de noms `Mate\`). Mate ne masque une valeur que par le nom de sa clé : un outil ne rend jamais de
+secret ni de donnée personnelle.
 
 ## Portes de qualité 🚦
 
