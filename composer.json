@@ -35,7 +35,7 @@
         "ext-mbstring": "*",
         "ext-simplexml": "*",
         "ext-xml": "*",
-        "league/commonmark": "^2.10",
+        "league/commonmark": "^2.11.1",
         "sentry/sentry-symfony": "^5.17",
         "symfony/asset": "^8.2",
         "symfony/asset-mapper": "^8.2",
@@ -65,7 +65,7 @@
         "symfony/yaml": "^8.2",
         "twig/extra-bundle": "^3.31",
         "twig/markdown-extra": "^3.31.1",
-        "twig/twig": "^3.31"
+        "twig/twig": "^3.32.1"
     },
     "require-dev": {
         "bamarni/composer-bin-plugin": "^1.9",

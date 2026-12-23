@@ -5,6 +5,13 @@ All notable changes to this template are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The template follows the releases of
 [strangebuzz/MicroSymfony](https://github.com/strangebuzz/MicroSymfony); its own changes are listed here.
 
+## [Unreleased]
+
+### Security
+
+- The floors of `twig/twig` (3.32.1) and `league/commonmark` (2.11.1) rise to the versions that fix their latest
+  advisories, CVE-2026-156287 of Twig among them, and `composer audit` of the lock file is back to zero.
+
 ## [8.2.2] - 2026-12-18
 
 ### Added
