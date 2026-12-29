@@ -35,7 +35,7 @@
         "ext-mbstring": "*",
         "ext-simplexml": "*",
         "ext-xml": "*",
-        "league/commonmark": "^2.11.1",
+        "league/commonmark": "^2.12",
         "sentry/sentry-symfony": "^5.17",
         "symfony/asset": "^8.2",
         "symfony/asset-mapper": "^8.2",
@@ -100,6 +100,7 @@
         "symfony/polyfill-php85": "*"
     },
     "conflict": {
+        "nette/utils": "<4.1.7",
         "symfony/symfony": "*"
     },
     "minimum-stability": "beta",
